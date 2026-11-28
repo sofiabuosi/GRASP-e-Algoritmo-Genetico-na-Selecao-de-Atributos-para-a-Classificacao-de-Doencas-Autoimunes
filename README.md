@@ -1,6 +1,6 @@
 # Atualização do projeto: preparação E-MTAB-5151
 
-Este pacote reúne os scripts e a documentação da obtenção e preparação da coorte independente E-MTAB-5151, sua anotação Affymetrix, a interseção de genes com E-MTAB-4890 e a preparação de matrizes YuGene de quatro classes. **Nenhum notebook foi incluído**, conforme solicitado.
+Este pacote reúne os scripts e a documentação da obtenção e preparação da coorte independente E-MTAB-5151, sua anotação Affymetrix, a interseção de genes com E-MTAB-4890 e a preparação de matrizes YuGene de quatro classes. Os pacotes de notebooks dos experimentos com genes estão incluídos em `base_genes/`: E-MTAB-4890 com todos os genes e o experimento YuGene de quatro classes. O notebook 06 do `fullgenes` e o notebook 05 do `YuGene` foram omitidos porque ainda não foram executados.
 
 ## Conteúdo
 
@@ -37,7 +37,7 @@ Este pacote reúne os scripts e a documentação da obtenção e preparação da
 
    Alternativamente, a variável `PUSH=1` faz o script tentar o push depois dos commits locais, desde que `origin` e a autenticação GitHub estejam configurados.
 
-O script não sobrescreve o `.gitignore` existente: adiciona somente um bloco para dados brutos e derivados. Ele interrompe a execução se encontrar alterações em arquivos já rastreados ou conflitos nos caminhos de destino, para evitar misturar trabalho não relacionado aos commits ou sobrescrever arquivos. Dados e notebooks não são adicionados. O arquivo `README_preparacao_E-MTAB-5151.md` é copiado para a raiz do repositório, sem substituir o `README.md` que já exista.
+O script não sobrescreve o `.gitignore` existente: adiciona somente um bloco para dados brutos e derivados. Ele interrompe a execução se encontrar alterações em arquivos já rastreados ou conflitos nos caminhos de destino, para evitar misturar trabalho não relacionado aos commits ou sobrescrever arquivos. As matrizes de expressão, dados brutos e resultados gerados não são adicionados; os notebooks e seus módulos Python de apoio ficam versionados em `base_genes/`. O arquivo `README_preparacao_E-MTAB-5151.md` é copiado para a raiz do repositório, sem substituir o `README.md` que já exista.
 
 ## LaTeX
 
