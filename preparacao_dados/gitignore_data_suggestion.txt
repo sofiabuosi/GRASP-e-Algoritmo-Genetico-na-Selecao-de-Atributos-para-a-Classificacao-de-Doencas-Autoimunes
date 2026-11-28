@@ -1,0 +1,17 @@
+# Arquivos brutos e derivados da coorte E-MTAB-5151
+metadados/E-MTAB-5151/
+dados_modelagem/*E-MTAB-5151*.csv
+dados_modelagem/*E-MTAB-5151*.csv.gz
+dados_modelagem/E-MTAB-4890_4classes_16638genes*.csv.gz
+resultados/auditoria_*EMTAB5151*.csv
+resultados/auditoria_construcao_matrizes_EMTAB5151.csv
+resultados/anotacao_sondas_hgu133plus2.csv
+resultados/mapeamento_probe_entrez_univoco.csv
+resultados/auditoria_mapeamento_probe_entrez.csv
+resultados/genes_comuns_EMTAB4890_EMTAB5151.csv
+resultados/auditoria_sondas_por_gene_EMTAB5151.csv
+resultados/resumo_mapeamento_genes_EMTAB5151.csv
+resultados/diagnostico_YuGene_por_coorte_classe.csv
+resultados/diagnostico_escala_4classes.csv
+resultados/diagnostico_escala_por_classe_EMTAB.csv
+resultados/comparacao_medianas_por_classe_EMTAB.csv
