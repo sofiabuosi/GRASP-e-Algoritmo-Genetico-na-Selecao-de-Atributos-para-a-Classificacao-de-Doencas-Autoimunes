@@ -1,0 +1,311 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{sbpo-template}
+%\usepackage[latin1]{inputenc}
+\usepackage[brazil]{babel}    % português do Brasil
+\usepackage[utf8]{inputenc}   % acentos no UTF-8
+\usepackage[T1]{fontenc}      % para hifenização correta
+\usepackage{amsmath,amssymb}
+\usepackage{url}
+\usepackage[square]{natbib}
+\usepackage{indentfirst}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\includegraphics[scale=0.5]{sbpo2026-header-logo.png}}
+%\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\headruleskip}{-1mm}
+%\setlength\headheight{101.0pt}
+%\addtolength{\textheight}{-101.0pt}
+\setlength\headheight{86pt}
+\addtolength{\textheight}{-86pt}
+\setlength{\headsep}{5mm}
+\setlength{\footskip}{4.08003pt}
+
+\begin{document}
+
+\title{Análise Comparativa das metaheurísticas GRASP e Algoritmo Genético na Seleção de Atributos para a Classificação de Doenças Autoimunes}
+
+% IMPORTANTE: no modelo sbpo-template, os dados do autor devem vir
+% DEPOIS de \maketitle. As macros \name, \institute, \iaddress e \email
+% imprimem diretamente essas informações no documento.
+\maketitle
+\thispagestyle{fancy}
+
+\author{
+\name{Sofia Mendes Buosi}
+\institute{Universidade Federal de São João del Rei}
+\iaddress{Av. Visconde do Rio Preto, S/N - Colônia do Bengo; CEP: 36301-360 - São João del-Rei - MG.}
+\email{msofiabuosi@gmail.com}
+}
+
+\vspace{8mm}
+
+ 
+\newpage
+\section{Introdução} 
+ 
+Doenças autoimunes são um conjunto de distúrbios nos quais o sistema imunológico ataca os próprios tecidos do organismo, resultando em inflamação crônica, lesão tecidual e disfunção sistêmica. Estimativas publicadas indicam que essas condições podem afetar aproximadamente 8\% a 9\% da população mundial, embora a prevalência varie entre doenças e populações \citep{gutierrez_arcelus_2016}. 
+
+Nesse contexto, segundo \citet{categorizar}, o campo da autoimunidade avançou de maneira significativa nas últimas décadas, e, atualmente, compreendemos melhor os mecanismos relacionados às disfunções do sistema imunológico, os gatilhos para crises e as formas de manejar os sinais e sintomas das doenças autoimunes. Porém, apesar do progresso contínuo, os distúrbios autoimunes constituem um grupo heterogêneo e complexo, nem sempre fáceis de detectar e classificar. Nesse sentido, identificar uma patologia autoimune é um desafio, uma vez que não existe um exame único capaz de diagnosticá-la. Além disso, muitas dessas doenças compartilham sinais e sintomas semelhantes, o que torna sua identificação ainda mais complexa. Portanto, as áreas de diagnóstico e classificação desses distúrbios demandam mais pesquisas.
+
+Diante desses desafios, métodos de inteligência artificial e aprendizado de máquina têm sido investigados como apoio à identificação e ao diagnóstico de doenças autoimunes. Forrest et al. (2023) desenvolveram e avaliaram um modelo baseado em registros eletrônicos de saúde de 161.584 indivíduos para identificar pessoas que poderiam se beneficiar de testes de autoanticorpos e de avaliação reumatológica. Em outra abordagem, Kruta et al. (2024) investigaram o uso de aprendizado de máquina para o diagnóstico de precisão em autoimunidade, considerando a integração de dados clínicos e multiômicos. Esses estudos indicam o potencial dos modelos computacionais nesse domínio e também evidenciam desafios relacionados à heterogeneidade e à integração das informações utilizadas na análise.
+
+Nesse cenário de inteligência artificial e aprendizado de máquina, conjuntos de dados provenientes das mais diversas áreas podem conter muitos atributos, alguns dos quais apresentam informação redundante ou pouca contribuição para os modelos. A seleção de atributos busca identificar um subconjunto informativo, podendo reduzir a dimensionalidade, o custo computacional e a complexidade dos modelos, além de favorecer sua interpretabilidade e generalização \citep{dhal_azad_2022,guyon_elisseeff_2003}. Entretanto, a qualidade da seleção não deve ser avaliada apenas pelo desempenho preditivo: a estabilidade dos subconjuntos também é relevante, pois diferentes amostras ou partições dos dados podem levar à escolha de variáveis distintas \citep{barbieri_2024}.
+
+À vista disso, uma abordagem interessante para a seleção de atributos é o uso de metaheurísticas, pois elas oferecem estratégias de otimização capazes de explorar espaços de busca combinatórios amplos. Na revisão de Agrawal et al. (2021), são examinadas aplicações de diferentes algoritmos metaheurísticos à seleção de atributos, incluindo variantes binárias, classificadores, conjuntos de dados e métricas de avaliação. Essas estratégias permitem combinar a exploração de regiões ainda não examinadas com o refinamento de soluções promissoras, característica útil em problemas nos quais o número de subconjuntos possíveis cresce exponencialmente com a quantidade de atributos. 
+
+Nesse seguimento, as metaheurísticas GRASP e Algoritmo Genético são promissoras para este trabalho. O GRASP é uma metaheurística baseada em múltiplas iterações de construção gulosa randomizada, seguidas de procedimentos de busca local, conforme sua formulação clássica, apresentada por \citet{feo_resende_1995}. Ele permite construir diferentes subconjuntos de atributos, combinando a seleção de características promissoras com elementos de aleatoriedade. Posteriormente, a busca local permite aprimorar as soluções encontradas por meio da inclusão, remoção ou substituição de atributos. Além disso, \citet{ataques} aplicaram uma adaptação do GRASP à seleção de atributos para detecção de ataques cibernéticos, demonstrando sua aplicabilidade a esse tipo de problema. O Algoritmo Genético, por sua vez, utiliza mecanismos inspirados na evolução biológica, como seleção, cruzamento e mutação, para explorar o espaço de busca por meio de uma população de soluções, conforme os fundamentos apresentados por \citet{holland_1975}. No problema de seleção de atributos, cada indivíduo pode ser representado por um vetor binário, no qual cada posição indica a inclusão ou exclusão de determinada característica, e essa representação permite combinar subconjuntos promissores e explorar diferentes regiões do espaço de soluções. A utilização de Algoritmos Genéticos para seleção de atributos é fundamentada nos trabalhos de \citet{genetico_medicamento} e \citet{covid}, que investigaram sua aplicação em problemas de classificação de amostras e análise de dados clínicos, respectivamente. Dessa maneira, essas duas metaheurísticas possibilitam uma comparação entre abordagens distintas: enquanto o GRASP constrói e aprimora soluções individualmente, o Algoritmo Genético trabalha com uma população de soluções que evolui ao longo das gerações. Assim sendo, pretende-se investigar como essas estratégias influenciam a qualidade dos subconjuntos selecionados, o desempenho dos modelos de classificação e o tempo computacional necessário para obtenção das soluções.
+
+Dessa forma, a realização deste trabalho justifica-se pela importância da seleção de atributos no desenvolvimento de modelos de Aprendizado de Máquina aplicados a dados médicos. Ademais, a identificação de características relevantes pode contribuir para a construção de modelos menos complexos e mais interpretáveis, além de possibilitar a investigação de combinações de sintomas e exames laboratoriais associadas a diferentes patologias autoimunes. 
+
+Por fim, o objetivo desse trabalho é avaliar e comparar o desempenho das metaheurísticas GRASP e Algoritmo Genético na seleção de atributos clínicos e laboratoriais relevantes para a classificação de doenças autoimunes, buscando reduzir a quantidade de variáveis utilizadas sem comprometer significativamente o desempenho dos modelos de Aprendizado de Máquina. Busca-se, então, contribuir para o avanço das pesquisas em Aprendizado de Máquina aplicado às doenças autoimunes, por meio da avaliação de metaheurísticas capazes de identificar subconjuntos relevantes de atributos, visando à construção de modelos de classificação mais eficientes e interpretáveis.
+
+\section{Revisão de Literatura}
+
+A seleção de atributos pode ser formulada como um problema de otimização combinatória, no qual se busca identificar um subconjunto de características adequado à tarefa de análise dos dados \citep{guyon_elisseeff_2003,kohavi_john_1997}. Sua aplicação procura reduzir a quantidade de variáveis utilizadas pelos modelos, considerando também a qualidade dos resultados obtidos. Os trabalhos apresentados nesta seção investigam diferentes estratégias de seleção de atributos em aplicações clínicas, forenses, industriais e de segurança cibernética, oferecendo referências metodológicas para o desenvolvimento desta pesquisa.
+
+\citet{genetico_medicamento} investigaram a seleção de variáveis espectroscópicas para a classificação de amostras de medicamentos autênticos e falsificados, além da diferenciação entre amostras de cocaína nas formas sal e base. O problema abordado decorre da elevada quantidade de variáveis produzidas pela espectroscopia de infravermelho ATR-FTIR, que pode incluir informações ruidosas, redundantes ou pouco relevantes para a classificação. Para solucioná-lo, os autores propuseram um procedimento composto por duas etapas. Inicialmente, os espectros foram divididos em intervalos, avaliados por meio do classificador k-Nearest Neighbors (k-NN). Os intervalos com resultados promissores foram posteriormente refinados por um Algoritmo Genético, cuja função de aptidão considerava a acurácia da classificação. A abordagem também avaliou combinações de intervalos sem sobreposição, buscando identificar conjuntos de variáveis com informações complementares.
+
+Os experimentos desse trabalho utilizaram 59 amostras de Viagra, 100 de Cialis e 513 de cocaína. Para o conjunto de Viagra, a acurácia média passou de 84,94\%, utilizando todas as 661 variáveis, para 96,17\%, com apenas oito variáveis selecionadas. Nos conjuntos de Cialis e cocaína, os autores relataram acurácia de 100\% utilizando subconjuntos reduzidos de características. O método também foi comparado a outras abordagens de seleção de variáveis, apresentando resultados competitivos em relação à acurácia e à quantidade de atributos retidos. O trabalho demonstra, nos experimentos realizados, a possibilidade de combinar uma etapa inicial de redução do espaço de busca com uma metaheurística responsável pelo refinamento das soluções.
+
+Já \citet{covid} compararam um modelo de Programação Inteira e um Algoritmo Genético para selecionar atributos relacionados à gravidade de casos de COVID-19. O conjunto de dados foi fornecido pela Prefeitura de São José dos Campos e continha registros de 5.130 pacientes, descritos por 17 atributos referentes a sintomas, comorbidades, idade e sexo. A seleção foi formulada como um problema de otimização com limitação da quantidade de atributos, utilizando um critério associado à separação entre classes. No Algoritmo Genético, cada solução foi representada por um vetor binário, indicando quais atributos seriam selecionados. Os experimentos consideraram subconjuntos de quatro a oito atributos, com dez execuções da metaheurística para cada configuração, e utilizaram o solver Gurobi como referência para obtenção das soluções exatas.
+
+As melhores soluções encontradas pelo Algoritmo Genético coincidiram com as soluções ótimas obtidas pelo modelo de Programação Inteira em todas as configurações avaliadas. Entretanto, a metaheurística apresentou tempos médios entre 24,49 e 25,57 segundos, enquanto o método exato apresentou tempos entre 15,30 e 16,89 segundos. Assim, embora tenha alcançado soluções de mesma qualidade, o Algoritmo Genético não apresentou vantagem computacional nas instâncias consideradas. Além disso, os autores destacaram que não avaliaram o desempenho preditivo de classificadores treinados com os atributos selecionados, indicando essa investigação como uma possibilidade de continuidade. Esse aspecto evidencia a importância de distinguir a qualidade da solução do problema de otimização da qualidade das previsões produzidas posteriormente pelo modelo de Aprendizado de Máquina.
+
+\citet{ataques} propuseram uma adaptação do GRASP para selecionar atributos utilizados na detecção de ataques cibernéticos. O objetivo foi reduzir a quantidade de características necessárias ao processamento dos dados, utilizando um critério de seleção que não exigisse o treinamento de um classificador durante a busca. A função considerada pelos autores buscava minimizar uma medida de distância euclidiana calculada a partir dos vetores de valores dos atributos. Os experimentos utilizaram o conjunto UNSW-NB15 e avaliaram seleções de 3, 5, 10, 15, 20 e 30 atributos. As soluções produzidas pelo GRASP foram comparadas às obtidas pelo solver CPLEX, e os subconjuntos selecionados foram posteriormente utilizados no treinamento de um classificador k-NN.
+
+Na comparação com o CPLEX, os autores relataram diferenças de 0,24\%, no melhor caso, e de 7,21\%, no pior caso, em relação ao valor da função objetivo. Na avaliação preditiva, a utilização de três atributos resultou em F1-score de 0,7758 e ROC AUC de 0,9603, enquanto a configuração com 40 atributos apresentou valores de 0,9309 e 0,9636, respectivamente. Esses resultados mostram que a redução de atributos preservou um valor próximo de ROC AUC, mas foi acompanhada por uma diminuição mais expressiva do F1-score. Portanto, o estudo reforça que os efeitos da seleção precisam ser examinados por diferentes métricas, pois a proximidade dos resultados em uma delas não implica a preservação de todas as dimensões do desempenho preditivo.
+
+\citet{eolicas} investigaram a seleção automática de atributos e parâmetros de processamento para detectar falhas em turbinas eólicas. Os autores utilizaram dados reais fornecidos pela empresa EDP, com 521.838 registros e 83 características referentes ao monitoramento de cinco turbinas entre 2016 e 2017. A abordagem empregou o algoritmo multiobjetivo NSGA-II em uma estrutura do tipo wrapper, na qual a seleção é avaliada a partir do desempenho dos modelos de aprendizado. O método considerou a redução da quantidade de atributos e a melhoria da classificação, produzindo soluções não dominadas que representam diferentes compromissos entre esses objetivos. A representação das soluções também incorporou parâmetros de máquinas de vetores de suporte, utilizadas em etapas de classificação com rótulos difusos e de classificação convencional.
+
+Entre os resultados apresentados por eles, uma solução para o transformador da Turbina 01 selecionou 31 características e alcançou F-score de 0,91, com horizonte de predição de 31,2 horas. Para o gerador da Turbina 06, uma solução com 46 características atingiu F-score de 1,0 e horizonte de 12 horas. Entretanto, o desempenho variou conforme o componente analisado: na caixa de velocidade da Turbina 01, por exemplo, o maior F-score apresentado foi de 0,75. O estudo evidencia a utilidade da otimização multiobjetivo para explorar compromissos entre redução de atributos e qualidade preditiva, além de mostrar que os resultados dependem das características específicas de cada problema avaliado.
+
+\citet{dinamicos}, por sua vez, investigaram a aplicação da Programação Genética na seleção de características para o prognóstico de falhas em sistemas dinâmicos, com foco na previsão da vida útil remanescente de uma fresadora CNC. O estudo utilizou dados reais do desafio da PHM Society de 2010, provenientes de sensores de monitoramento da máquina. A solução proposta combinou seleção de características baseada em Programação Genética, filtros de partículas e sistemas nebulosos. Os autores relataram melhorias em métricas como monotonicidade e acurácia, associadas à identificação de características relevantes para acompanhar o desgaste do equipamento. Contudo, o resumo disponibilizado não apresenta valores numéricos dessas métricas nem detalhes suficientes do protocolo experimental, o que limita a comparação quantitativa com os demais trabalhos. Sua contribuição para esta revisão está na apresentação de uma abordagem híbrida aplicada à seleção de características em uma tarefa de prognóstico.
+
+Em conjunto, os trabalhos analisados apresentam diferentes maneiras de realizar a seleção de atributos e, embora esses estudos não abordem diretamente a classificação de doenças autoimunes, eles oferecem fundamentos metodológicos para investigar o problema proposto. Ademais, entre os cinco trabalhos examinados, não foi realizada uma comparação entre GRASP e Algoritmo Genético aplicada a esse domínio. Nesse recorte, a presente pesquisa pretende avaliar as duas metaheurísticas sob condições experimentais comuns, considerando o desempenho dos classificadores, a quantidade de atributos selecionados, o tempo de execução e a estabilidade das soluções. Procura-se, desse modo, produzir evidências sobre as vantagens e limitações dessas estratégias na seleção de atributos clínicos e laboratoriais.
+
+
+\section{Metodologia}
+
+\subsection{Base de doenças reumáticas e autoimunes}
+
+O primeiro experimento utilizou o conjunto \textit{Rheumatic and autoimmune diseases dataset}, disponibilizado no Harvard Dataverse (\url{https://doi.org/10.7910/DVN/VM4OR3}) e descrito por \citet{mahdi_2025}. A base reúne 12.085 registros clínicos e laboratoriais anonimizados, coletados no Iraque entre 2019 e 2024 no Saint Raphael Hospital e nos laboratórios Al Hawraa Clinical, Al-Sibtain Medical Laboratory e Taqadum. Foram incluídos indivíduos de 20 a 80 anos com sintomas persistentes em pequenas articulações; entre os critérios de exclusão descritos estão ácido úrico elevado, COVID-19, influenza aguda e malignidades. Os diagnósticos finais foram revisados por especialistas. A publicação informa consentimento e aprovação ética das instituições participantes.
+
+A variável-alvo \texttt{Disease} possui sete classes: artrite reumatoide (2.848), artrite reativa (516), espondilite anquilosante (2.127), síndrome de Sjögren (1.852), lúpus eritematoso sistêmico (1.355), artrite psoriásica (1.783) e controle normal (1.604). Foram utilizados 14 preditores: idade e sexo; ESR, CRP, fator reumatoide (RF), Anti-CCP, HLA-B27, ANA, Anti-Ro, Anti-La, Anti-dsDNA, Anti-Sm, C3 e C4.
+
+\subsection{Protocolo experimental da base clínica}
+
+Doze dos 14 preditores apresentavam valores ausentes: 33.354 de 169.190 posições (19,71\%); idade, sexo e diagnóstico estavam completos. As maiores proporções ocorreram em Anti-Sm (43\%), Anti-dsDNA (39\%) e ANA (31\%). Não foram excluídos registros ou atributos. Os valores numéricos foram imputados pela mediana e os categóricos pela moda. A base foi dividida estratificadamente, com semente 42, em desenvolvimento (9.668 registros) e teste externo (2.417). O pré-processamento foi ajustado dentro de cada fold: imputação, padronização dos atributos numéricos e codificação One-Hot dos categóricos.
+
+A Regressão Logística multiclasse (\texttt{max\_iter=2000}) foi usada como classificador wrapper. No desenvolvimento, compararam-se pesos de classe ausentes e \texttt{balanced}, por validação cruzada estratificada de cinco folds. Como o F1-macro foi a métrica principal e apresentou melhor resultado sem ponderação, essa configuração foi usada na busca. A seleção foi representada por vetor binário de 14 posições e avaliada por
+\begin{equation}
+f(S)=\alpha F1_{\mathrm{macro}}(S)+(1-\alpha)\left(1-\frac{|S|}{14}\right),
+\label{eq:fitness_clinica}
+\end{equation}
+na qual $|S|$ é o número de atributos selecionados. A função foi calculada pelo F1-macro médio em três folds; foram testados $\alpha\in\{0,7;0,8;0,9;1,0\}$, com $\alpha=0,9$ definido como configuração principal para o teste externo.
+
+\subsubsection{Metaheurísticas}
+
+O GRASP utilizou construção gulosa randomizada com $\alpha_{\mathrm{RCL}}=0,25$ e busca local por inversão de um bit, com estratégia de melhor melhoria e limite de três passos. O Algoritmo Genético utilizou população de 12 indivíduos (incluindo a solução completa e 11 soluções aleatórias), torneio de três, cruzamento de um ponto com probabilidade 0,80, mutação de $1/14$ por posição, elitismo de um indivíduo e dois imigrantes por geração. Cada método foi executado para os quatro valores de $\alpha$ e cinco sementes (42 a 46), com orçamento de 394 avaliações inéditas por execução, totalizando 20 execuções por algoritmo. As comparações foram pareadas por semente e valor de $\alpha$, com teste de Wilcoxon e correção de Holm; a estabilidade dos subconjuntos foi medida pelo índice de Jaccard.
+
+\subsection{Base transcriptômica E-MTAB-4890}
+
+O segundo experimento utilizou o estudo \textit{Peripheral blood gene expression profiling in multiple sclerosis}, depositado no ArrayExpress/BioStudies sob o identificador E-MTAB-4890 (\url{https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-4890}) \citep{biostudies_emtab4890} e publicado em 2017 na revista \textit{Scientific Reports} por \citet{srinivasan_2017}. Trata-se de um estudo de expressão de mRNA em células mononucleares do sangue periférico (PBMC) de 182 indivíduos: 142 associados à esclerose múltipla e 40 controles saudáveis. As amostras foram obtidas de sangue periférico; as PBMC foram isoladas por gradiente de densidade, o RNA foi extraído e amplificado, e a expressão foi medida na plataforma Illumina HumanRef-8 v2 Expression BeadChip (A-MEXP-931). Conforme o IDF, os sinais disponibilizados já haviam passado por subtração de fundo e normalização \textit{Cubic Spline} no GenomeStudio.
+
+Os rótulos foram construídos a partir do campo \texttt{Characteristics[disease staging]} do SDRF. A distribuição operacional usada foi Controle (40), CIS (49), EM remitente-recorrente (RR-MS, 49), EM primariamente progressiva (PP-MS, 23) e EM secundariamente progressiva (SP-MS, 21). A publicação original informa 46 CIS e 52 RR-MS; a diferença em relação às contagens do SDRF foi registrada, sem correção por inferência. Os rótulos CIS com sufixos distintos foram reunidos em uma única classe. Os campos de identificação, diagnóstico e estágio foram mantidos apenas para rastreabilidade, não como preditores.
+
+\subsection{Construção da matriz gênica e protocolo de modelagem}
+
+Foram processados os arquivos públicos de expressão (um por amostra), utilizando-se \texttt{AVGsignal} como intensidade por sonda. As 22.184 sondas foram associadas à anotação A-MEXP-931 e aos identificadores Entrez/NCBI. Sete sondas de controle foram excluídas; das 22.177 sondas experimentais, 21.825 tiveram mapeamento direto e 214 foram resolvidas pelo histórico do NCBI. Outras 133 não tinham substituto e cinco não possuíam correspondência atual, sendo excluídas; a resolução de identificadores descontinuados considerou o histórico de Gene IDs disponibilizado pelo NCBI \citep{ncbi_gene_history}. As 22.039 sondas elegíveis corresponderam a 17.953 genes: 15.101 com uma sonda e 2.852 com múltiplas sondas. Para estes últimos, os sinais foram agregados pela mediana por gene e amostra. Não houve valores ausentes na matriz gênica consolidada.
+
+Após a agregação, os sinais positivos foram transformados por $\log_2$, sem repetir a normalização do estudo. A matriz linear apresentou sinais entre 8,88 e 159.998,63, sem zeros ou negativos; por isso, a transformação $\log_2$ foi aplicada após a agregação, resultando em valores entre 3,15 e 17,29. A matriz final continha 182 amostras e 17.953 genes, além de cinco campos de metadados. Como a dimensão gênica era muito superior ao número de amostras, o espaço de busca foi reduzido por ANOVA de uma via (\texttt{f\_classif}), calculada exclusivamente em 43 amostras de triagem. Os 50 genes com maiores escores formaram o conjunto candidato comum aos dois algoritmos e ao modelo de referência; os valores-p do filtro foram usados para ranqueamento.
+
+As 182 amostras foram separadas estratificadamente em teste externo (37) e desenvolvimento (145), com semente 42. O desenvolvimento foi subdividido em triagem (43; 30\%) e busca (102; 70\%), com semente 43. Os campos de identificação do SDRF apresentaram 182 nomes de fonte e 182 nomes de ensaio distintos, e as partições de triagem, busca e teste não tiveram sobreposição de amostras. A busca foi conduzida nas 102 amostras por validação cruzada estratificada de três folds, usando Regressão Logística multiclasse (\texttt{max\_iter=3000}, sem ponderação de classes), padronização e pipeline de imputação pela mediana; a matriz não exigiu imputação efetiva. A triagem separada evitou que as mesmas amostras definissem o filtro ANOVA e avaliassem as soluções.
+
+\subsubsection{Metaheurísticas}
+
+Cada solução foi um vetor binário de 50 posições e utilizou a função
+\begin{equation}
+f(S)=\alpha F1_{\mathrm{macro,CV}}(S)+(1-\alpha)\left(1-\frac{|S|}{50}\right),
+\label{eq:fitness_emtab}
+\end{equation}
+com os mesmos quatro valores de $\alpha$, cinco sementes e orçamento de 394 avaliações inéditas por execução. No GRASP, foram amostrados até 12 genes candidatos por etapa de construção, com $\alpha_{\mathrm{RCL}}=0,25$; a busca local empregou inversão de bits, melhor melhoria, amostra de até 20 vizinhos por passo e limite de três passos. No Algoritmo Genético, a população foi de 12 indivíduos (incluindo a solução completa e indivíduos aleatórios com até dez genes), torneio de três, cruzamento de um ponto com probabilidade 0,80, mutação de $1/50$, elitismo de um e dois imigrantes por geração. Assim como na base clínica, foram realizadas 20 execuções por método. Para $\alpha=0,9$, a solução de maior fitness no desenvolvimento foi selecionada em cada algoritmo, ajustada com as 145 amostras e avaliada uma única vez nas 37 amostras de teste. A referência utilizou os 50 genes candidatos. Também foram calculados Wilcoxon com correção de Holm e índices de Jaccard.
+
+\subsection{Obtenção e preparação da coorte independente E-MTAB-5151}
+
+Para preparar uma coorte independente, foi obtido o estudo \textit{Peripheral blood gene expression profiling in multiple sclerosis}, depositado no BioStudies/ArrayExpress sob o identificador E-MTAB-5151 \citep{biostudies_emtab5151,shang_2020}. O estudo contém 76 amostras de células mononucleares do sangue periférico (PBMC), distribuídas em 27 controles saudáveis, 21 indivíduos com esclerose múltipla remitente-recorrente (RR-MS), 15 com a forma primariamente progressiva (PP-MS) e 13 com a forma secundariamente progressiva (SP-MS). As amostras foram medidas na plataforma Affymetrix GeneChip Human Genome U133 Plus 2.0, identificada pelo desenho A-AFFY-44 \citep{affymetrix_hgu133plus2}.
+
+Os arquivos IDF e SDRF, a descrição da plataforma (ADF) e os 76 arquivos de expressão processados foram obtidos a partir dos endereços oficiais fornecidos pela API do BioStudies e de seu repositório de arquivos \citep{biostudies_api}. A associação entre amostras, arquivos e classes foi realizada pelo SDRF, sem inferir rótulos a partir dos nomes dos arquivos. Os arquivos apresentavam pequenas diferenças de cabeçalho e, em parte deles, colunas vazias adicionais ao final. A leitura foi padronizada pelas três primeiras colunas informativas: identificador da sonda, intensidade de expressão e valor de detecção. Foram removidas exclusivamente linhas sem identificador de sonda; os valores de detecção foram preservados em matriz separada para auditoria de qualidade e não foram usados como preditores.
+
+A plataforma foi anotada com o pacote Bioconductor \texttt{hgu133plus2.db}, consultado por meio de \texttt{AnnotationDbi}, para recuperar identificadores Entrez, símbolos e nomes de genes; foi utilizada a versão 3.13.0 do pacote, em R 4.6.1 \citep{hgu133plus2_db,bioconductor_2015}. A tabela completa de relações sonda--gene foi preservada. Para a matriz principal, foram aceitas apenas sondas associadas a exatamente um Entrez ID; sondas sem anotação ou com associação a múltiplos Entrez IDs foram excluídas dessa matriz, mas mantidas nos relatórios de auditoria. A anotação resultante preservou, para auditoria, as relações entre identificadores de sonda (PROBEID), identificadores Entrez, símbolos e nomes de genes.
+
+A matriz de expressão por sonda foi agregada por Entrez ID. Quando mais de uma sonda unívoca representava o mesmo gene, utilizou-se a mediana das intensidades por amostra, reduzindo a influência de valores extremos. Em seguida, foram retidos somente os Entrez IDs presentes também na matriz da E-MTAB-4890. Essa interseção define um espaço comum de atributos entre as plataformas e evita selecionar genes com base nos rótulos da coorte externa.
+
+Para preparar uma experiência posterior de quatro classes, a classe CIS foi retirada somente da matriz de treinamento da E-MTAB-4890; as classes CTRL, RR-MS, PP-MS e SP-MS foram mantidas. A E-MTAB-5151 foi preservada como coorte externa independente, com as mesmas quatro classes. A transformação YuGene foi aplicada individualmente a cada amostra, após agregação por gene e restrição aos genes comuns. Para uma amostra com valores $x_{(1)}\geq x_{(2)}\geq\cdots\geq x_{(p)}$, ordenados em ordem decrescente, a transformação é dada por
+\begin{equation}
+Y_{(i)}=1-\frac{\sum_{j=1}^{i}x_{(j)}}{\sum_{j=1}^{p}x_{(j)}},\quad i=1,\ldots,p,
+\label{eq:yugene}
+\end{equation}
+atribuindo-se o mesmo valor transformado a observações empatadas. O procedimento utiliza a distribuição de cada amostra, sem estimar parâmetros conjuntamente entre as coortes e sem consultar os rótulos clínicos \citep{yugene_2014}. A implementação em Python, baseada em operações vetorizadas de NumPy \citep{numpy_2020}, foi testada contra uma implementação de referência em R que reproduz o algoritmo publicado, usando três amostras de cada coorte; os erros absolutos máximos foram $5,55\times10^{-15}$ para E-MTAB-4890 e $1,11\times10^{-16}$ para E-MTAB-5151.
+
+Há uma divergência documental que deve ser considerada na interpretação. O campo \texttt{Protocol Description} do IDF de E-MTAB-5151 descreve subtração de background e normalização \textit{Cubic Spline} com o pacote \texttt{Affy}; por outro lado, Shang et al. \citep{shang_2020} descrevem a utilização do algoritmo RMA no processamento dos dados. Neste trabalho, foram preservados os arquivos processados distribuídos pelo BioStudies, sem reaplicar background correction, RMA ou outra normalização de microarranjo. Além disso, a documentação do YuGene descreve dados de entrada log-transformados; como o IDF não explicita inequivocamente a escala logarítmica dos arquivos processados da E-MTAB-5151, essa incerteza é registrada como limitação metodológica e deve ser considerada antes da interpretação da validação entre plataformas \citep{yugene_2014}.
+
+A preparação descrita nesta subseção produz matrizes compatíveis para uma experiência de quatro classes, mas não constitui, por si só, uma avaliação de classificador. A seleção de genes e o treinamento dos modelos deverão ser realizados exclusivamente na E-MTAB-4890; a E-MTAB-5151 permanecerá reservada à avaliação externa.
+
+\section{Resultados}
+
+\subsection{Resultados da base de doenças reumáticas e autoimunes}
+
+A Regressão Logística sem ponderação apresentou F1-macro de 0,7810 (desvio-padrão 0,0076), acurácia balanceada de 0,7678 e acurácia de 0,7953. Com ponderação \texttt{balanced}, os valores foram, respectivamente, 0,7682 (0,0073), 0,8006 e 0,7776. Como o estudo priorizou F1-macro, a configuração sem ponderação foi adotada nas buscas.
+
+A Tabela~\ref{tab:res_clinica_alpha} resume as cinco execuções por algoritmo e valor de $\alpha$. Os dois métodos encontraram o mesmo fitness, F1-macro e tamanho médio de subconjunto em cada configuração.
+\begin{table}[htbp]
+\centering
+\caption{Resultados médios na base clínica (cinco sementes por configuração).}
+\label{tab:res_clinica_alpha}
+\scriptsize
+\begin{tabular}{rrrrrr}
+\hline
+$\alpha$ & Fitness & F1-macro & Atributos & GRASP (s) & AG (s)\\
+\hline
+0,70 & 0,6794 & 0,6950 & 5 & 219,29 $\pm$ 14,38 & 235,61 $\pm$ 12,32\\
+0,80 & 0,6937 & 0,7421 & 7 & 205,45 $\pm$ 19,85 & 250,16 $\pm$ 25,74\\
+0,90 & 0,7283 & 0,7696 & 9 & 216,26 $\pm$ 16,42 & 271,88 $\pm$ 23,30\\
+1,00 & 0,7786 & 0,7786 & 12 & 223,01 $\pm$ 20,72 & 278,25 $\pm$ 22,42\\
+\hline
+\end{tabular}
+\end{table}
+
+À medida que $\alpha$ aumentou, o F1-macro e o número de atributos selecionados também aumentaram; em $\alpha=1,0$, 12 atributos foram mantidos e apenas idade e sexo foram excluídos. Na configuração principal ($\alpha=0,9$), ambos os algoritmos selecionaram \texttt{ESR}, \texttt{CRP}, \texttt{RF}, \texttt{Anti-CCP}, \texttt{HLA-B27}, \texttt{ANA}, \texttt{Anti-Ro}, \texttt{Anti-La} e \texttt{C3}, reduzindo os preditores de 14 para nove (35,71\%). O GRASP apresentou tempo médio global de 216,00 s e o Algoritmo Genético, 258,97 s. As diferenças pareadas em fitness, F1-macro e quantidade de atributos foram nulas; após correção de Holm, os testes não indicaram diferença estatisticamente significativa, inclusive para tempo (valores-p ajustados entre 0,250 e 0,3125). O Jaccard foi 1,000 em todas as comparações, indicando subconjuntos idênticos entre sementes e algoritmos.
+
+A avaliação final, restrita a $\alpha=0,9$, está na Tabela~\ref{tab:res_clinica_teste}. A seleção de nove atributos reduziu o F1-macro de 0,7904 para 0,7751, a acurácia balanceada de 0,7803 para 0,7639 e a acurácia de 0,8014 para 0,7886. O GRASP e o Algoritmo Genético produziram o mesmo subconjunto e, portanto, os mesmos resultados.
+\begin{table}[htbp]
+\centering
+\caption{Desempenho no teste externo da base clínica (2.417 registros).}
+\label{tab:res_clinica_teste}
+\small
+\begin{tabular}{lrrrr}
+\hline
+Modelo & Atributos & F1-macro & Acc. bal. & Acurácia\\
+\hline
+Referência & 14 & 0,7904 & 0,7803 & 0,8014\\
+GRASP & 9 & 0,7751 & 0,7639 & 0,7886\\
+Algoritmo Genético & 9 & 0,7751 & 0,7639 & 0,7886\\
+\hline
+\end{tabular}
+\end{table}
+
+Por classe, a seleção manteve F1 próximo ao modelo de referência em artrite psoriásica (0,8091 contra 0,8085) e artrite reumatoide (0,8326 contra 0,8341), mas apresentou redução mais evidente em lúpus (0,8771 contra 0,9336) e no grupo normal (0,8122 contra 0,8460). As demais classes também tiveram pequenas reduções: espondilite anquilosante (0,6190 contra 0,6249), artrite reativa (0,6180 contra 0,6257) e Sjögren (0,8579 contra 0,8598).
+
+\subsection{Resultados da base transcriptômica E-MTAB-4890}
+
+O modelo de referência com os 50 genes candidatos obteve F1-macro de 0,2800 (desvio-padrão 0,0728) na validação cruzada da amostra de busca. As 40 execuções planejadas foram concluídas, cada uma com 394 avaliações inéditas, totalizando 15.760 avaliações entre os métodos. A Tabela~\ref{tab:res_emtab_cv} apresenta os resultados médios das cinco sementes para cada valor de $\alpha$.
+\begin{table}[htbp]
+\centering
+\caption{Resultados médios da busca na base E-MTAB-4890 (média $\pm$ desvio-padrão).}
+\label{tab:res_emtab_cv}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{crrrrr}
+\hline
+Algoritmo & $\alpha$ & F1-macro & Fitness & Genes & Tempo (s)\\
+\hline
+GRASP & 0,70 & 0,4810 $\pm$ 0,0248 & 0,5995 $\pm$ 0,0128 & 6,2 $\pm$ 1,1 & 20,30 $\pm$ 0,29\\
+GRASP & 0,80 & 0,4701 $\pm$ 0,0189 & 0,5481 $\pm$ 0,0122 & 7,0 $\pm$ 2,4 & 20,96 $\pm$ 1,93\\
+GRASP & 0,90 & 0,4857 $\pm$ 0,0241 & 0,5224 $\pm$ 0,0189 & 7,4 $\pm$ 1,8 & 22,31 $\pm$ 2,41\\
+GRASP & 1,00 & 0,4829 $\pm$ 0,0239 & 0,4829 $\pm$ 0,0239 & 8,4 $\pm$ 1,9 & 23,44 $\pm$ 5,58\\
+AG & 0,70 & 0,4987 $\pm$ 0,0287 & 0,5903 $\pm$ 0,0154 & 9,8 $\pm$ 1,3 & 22,55 $\pm$ 3,70\\
+AG & 0,80 & 0,5204 $\pm$ 0,0385 & 0,5756 $\pm$ 0,0262 & 10,2 $\pm$ 1,9 & 24,11 $\pm$ 4,07\\
+AG & 0,90 & 0,5124 $\pm$ 0,0441 & 0,5363 $\pm$ 0,0403 & 12,4 $\pm$ 2,9 & 24,84 $\pm$ 4,68\\
+AG & 1,00 & 0,4902 $\pm$ 0,0289 & 0,4902 $\pm$ 0,0289 & 19,2 $\pm$ 5,3 & 27,05 $\pm$ 5,15\\
+\hline
+\end{tabular}
+\end{table}
+
+Na validação cruzada, o Algoritmo Genético apresentou maior F1-macro médio em $\alpha=0,7$, $0,8$ e $0,9$; o GRASP foi ligeiramente superior em $\alpha=1,0$. Para $\alpha=0,9$, o GRASP selecionou em média 7,4 genes e levou 22,31 s, enquanto o Algoritmo Genético selecionou 12,4 genes e levou 24,84 s. Após a correção de Holm, nenhum teste de Wilcoxon indicou diferença significativa entre os métodos; os valores-p ajustados variaram de 0,75 a 1,00 para fitness, de 0,50 a 1,00 para F1-macro, foram 0,25 para quantidade de genes e 1,00 para tempo. A estabilidade entre sementes foi baixa: para $\alpha=0,9$, o Jaccard médio foi 0,2850 no GRASP, 0,1828 no Algoritmo Genético e 0,1620 entre os métodos. A Tabela~\ref{tab:jaccard_emtab} apresenta os valores para os quatro pesos.
+
+
+\begin{table}[htbp]
+\centering
+\caption{Índice de Jaccard médio dos subconjuntos na E-MTAB-4890.}
+\label{tab:jaccard_emtab}
+\small
+\begin{tabular}{rrrr}
+\hline
+$\alpha$ & GRASP & AG & GRASP versus AG\\
+\hline
+0,70 & 0,2423 & 0,1295 & 0,1839\\
+0,80 & 0,2674 & 0,1579 & 0,1899\\
+0,90 & 0,2850 & 0,1828 & 0,1620\\
+1,00 & 0,2188 & 0,2764 & 0,1719\\
+\hline
+\end{tabular}
+\end{table}
+
+Na avaliação externa, o GRASP selecionou nove genes (semente 44) e o Algoritmo Genético, dez (semente 45), ambos em $\alpha=0,9$. A Tabela~\ref{tab:res_emtab_teste} compara os modelos com a referência de 50 genes.
+\begin{table}[htbp]
+\centering
+\caption{Desempenho no teste externo da E-MTAB-4890 (37 amostras).}
+\label{tab:res_emtab_teste}
+\small
+\begin{tabular}{lrrrr}
+\hline
+Modelo & Genes & F1-macro & Acc. bal. & Acurácia\\
+\hline
+Referência & 50 & 0,3949 & 0,4000 & 0,4324\\
+GRASP & 9 & 0,4268 & 0,4650 & 0,4324\\
+Algoritmo Genético & 10 & 0,3246 & 0,3600 & 0,3784\\
+\hline
+\end{tabular}
+\end{table}
+
+O GRASP superou a referência em F1-macro e acurácia balanceada, com redução de 82\% dos genes candidatos. O Algoritmo Genético reduziu 80\% dos genes, mas teve desempenho inferior à referência no teste, apesar de apresentar F1-macro de validação mais alto na configuração principal. O F1 por grupo foi: CIS (10 amostras), 0,4762 (GRASP) e 0,5455 (AG); Controle (8), 0,1538 e 0,4211; PP-MS (5), 0,5333 e 0,5455; RR-MS (10), 0,4706 e 0,1111; SP-MS (4), 0,5000 e 0,0000. A referência obteve, respectivamente, 0,5600, 0,3077, 0,4000, 0,4211 e 0,2857.
+
+Os nove genes Entrez selecionados pelo GRASP foram 84988, 7205, 79022, 345557, 6534, 5074, 80235, 54815 e 5624. O Algoritmo Genético selecionou 7205, 79022, 345557, 23542, 84318, 7515, 5074, 80235, 10333 e 10227; cinco genes foram comuns aos dois subconjuntos (7205, 79022, 345557, 5074 e 80235). 
+
+\subsection{Resultados da obtenção e preparação da coorte E-MTAB-5151}
+
+A auditoria confirmou 76 amostras e a distribuição de classes esperada no SDRF: 27 controles, 21 RR-MS, 15 PP-MS e 13 SP-MS. Após a remoção de linhas sem identificador de sonda, foram retidas 54.675 sondas únicas em cada amostra. Os conjuntos de sondas foram idênticos nas 76 amostras, sem duplicatas entre os identificadores válidos e sem valores ausentes nas matrizes de expressão e detecção.
+
+A anotação identificou 44.643 sondas com pelo menos um Entrez ID; 10.032 sondas não obtiveram correspondência e 1.524 sondas estavam associadas a mais de um Entrez ID. Considerando apenas relações unívocas, foram obtidos 20.821 Entrez IDs distintos. A interseção com os 17.953 genes da matriz E-MTAB-4890 resultou em 16.638 genes comuns, correspondendo a 92,68\% dos genes da coorte de referência. Na matriz externa final, 6.754 genes foram representados por uma sonda e 9.884 por duas ou mais sondas; a mediana foi usada na agregação. A matriz resultante possui 76 amostras por 16.638 genes, sem valores ausentes.
+
+\begin{table}[htbp]
+\centering
+\caption{Resumo da compatibilização entre E-MTAB-4890 e E-MTAB-5151.}
+\label{tab:emtab5151_preparacao}
+\small
+\begin{tabular}{lr}
+\hline
+Indicador & Resultado\\
+\hline
+Amostras E-MTAB-5151 & 76\\
+Sondas válidas por amostra & 54.675\\
+Sondas com ao menos um Entrez ID & 44.643\\
+Sondas sem Entrez ID & 10.032\\
+Sondas com mapeamento múltiplo & 1.524\\
+Entrez IDs com mapeamento unívoco & 20.821\\
+Genes da E-MTAB-4890 & 17.953\\
+Genes comuns às duas coortes & 16.638\\
+Cobertura da E-MTAB-4890 & 92,68\%\\
+Valores ausentes na matriz final & 0\\
+\hline
+\end{tabular}
+\end{table}
+
+Após a exclusão da classe CIS apenas para a experiência de quatro classes, a matriz de treinamento da E-MTAB-4890 reuniu 133 amostras (40 CTRL, 49 RR-MS, 23 PP-MS e 21 SP-MS). A matriz externa E-MTAB-5151 reuniu 76 amostras (27 CTRL, 21 RR-MS, 15 PP-MS e 13 SP-MS), ambas com os mesmos 16.638 genes na mesma ordem. Após YuGene, as duas matrizes mantiveram suas dimensões e apresentaram valores no intervalo $[0,1]$. A mediana dos valores transformados, calculada sobre as amostras e genes, foi 0,3645 na E-MTAB-4890 e 0,3841 na E-MTAB-5151; as médias foram, respectivamente, 0,4107 e 0,4184.
+
+A comparação numérica da implementação Python com a implementação de referência em R apresentou erros absolutos máximos inferiores a $10^{-14}$ nas amostras verificadas. Esses resultados confirmam a consistência computacional da transformação implementada, mas não demonstram a eliminação de todos os efeitos técnicos entre plataformas. Até o fechamento desta versão, as buscas GRASP e Algoritmo Genético e a avaliação classificatória externa de quatro classes ainda não haviam sido executadas; portanto, não são apresentados resultados preditivos para essa nova experiência.
+
+\section{Discussão}
+
+Os experimentos mostram que o comportamento das meta-heurísticas depende da estrutura do conjunto de dados e da dimensão do espaço de busca. Na base clínica, com 12.085 registros e 14 atributos, GRASP e Algoritmo Genético convergiram para subconjuntos idênticos nas cinco sementes. A redução de 14 para nove variáveis foi expressiva (35,71\%), mas acompanhada de pequena queda nas métricas agregadas do teste. Assim, nesse experimento, a seleção favoreceu a parcimônia sem preservar integralmente o desempenho da referência; não houve evidência estatística de superioridade de um algoritmo sobre o outro.
+
+Na E-MTAB-4890, a situação foi distinta: 17.953 genes para 182 amostras exigiram uma triagem independente por ANOVA para limitar a busca a 50 candidatos. A baixa similaridade de Jaccard indica que os subconjuntos variaram entre sementes e entre métodos. Embora o Algoritmo Genético tenha apresentado F1 maior durante a validação cruzada para $\alpha=0,9$, o GRASP obteve o melhor resultado no teste externo e superou a referência em F1-macro e acurácia balanceada. A diferença entre validação e teste do Algoritmo Genético é compatível com otimismo decorrente da seleção na amostra de desenvolvimento, mas não permite atribuir uma causa única.
+
+Como continuidade, são necessárias avaliações com diferentes partições externas, tamanhos alternativos do conjunto candidato e validação independente. Para esse propósito, foi obtida e preparada a coorte E-MTAB-5151, com 76 amostras e 16.638 genes compartilhados com a E-MTAB-4890. A preparação permite formular uma experiência de quatro classes, mas a seleção por GRASP e Algoritmo Genético e a avaliação externa ainda precisam ser executadas; não se atribui, portanto, desempenho preditivo à nova coorte nesta versão. Também permanecem como limitações a diferença entre plataformas, a divergência documental sobre o pré-processamento Affymetrix e a necessidade de confirmar a escala de entrada apropriada para YuGene. Em conjunto, os resultados já concluídos sugerem que GRASP e Algoritmo Genético são aplicáveis à seleção de atributos nos cenários avaliados, mas não sustentam uma superioridade geral de um deles: a escolha depende do compromisso entre desempenho, redução dimensional, estabilidade e capacidade de generalização.
+
+\bibliographystyle{sbpo}
+\bibliography{referencias_atualizadas}
+
+\end{document}
