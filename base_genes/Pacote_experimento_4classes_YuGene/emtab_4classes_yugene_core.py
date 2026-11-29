@@ -1,7 +1,7 @@
 """Núcleo dos experimentos de quatro classes com matrizes YuGene.
 
 Reutiliza as metaheurísticas GRASP e Algoritmo Genético do pacote original
-E-MTAB-4890, sem pré-filtro univariado. O universo é composto pelos 16.638
+E-MTAB-4890. O universo é composto pelos 16.638
 Entrez IDs comuns às coortes E-MTAB-4890 e E-MTAB-5151.
 """
 from __future__ import annotations
