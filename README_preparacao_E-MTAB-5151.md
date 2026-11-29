@@ -1,6 +1,6 @@
 # Preparação da coorte transcriptômica E-MTAB-5151
 
-Esta atualização acrescenta ao projeto um fluxo reproduzível, sem notebooks, para obter e preparar a coorte independente **E-MTAB-5151**, disponibilizada na plataforma Affymetrix HG-U133 Plus 2.0, e compatibilizá-la com a matriz gênica E-MTAB-4890.
+Esta atualização acrescenta ao projeto um fluxo reproduzível, para obter e preparar a coorte independente **E-MTAB-5151**, disponibilizada na plataforma Affymetrix HG-U133 Plus 2.0, e compatibilizá-la com a matriz gênica E-MTAB-4890.
 
 ## O que foi feito
 
