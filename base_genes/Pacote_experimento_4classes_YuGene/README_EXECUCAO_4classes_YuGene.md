@@ -1,6 +1,6 @@
 # Experimento de quatro classes — E-MTAB-4890 / E-MTAB-5151 com YuGene
 
-Este pacote é **complementar** aos notebooks originais de cinco classes e 17.953 genes. Não substitua nem sobrescreva o pacote original. Ele implementa um novo experimento de quatro classes comuns, com universo de 16.638 Entrez IDs e matrizes já transformadas por YuGene. O notebook 05 de validação interna repetida não foi incluído nesta versão porque ainda não foi executado.
+Este pacote é **complementar** aos notebooks originais de cinco classes e 17.953 genes. Não substitua nem sobrescreva o pacote original. Ele implementa um novo experimento de quatro classes comuns, com universo de 16.638 Entrez IDs e matrizes já transformadas por YuGene. 
 
 ## Entradas esperadas na pasta `base_genes`
 
@@ -58,7 +58,7 @@ Não execute novamente o notebook 00 depois de iniciar o lote, salvo se desejar 
 
 ## Diferenças relevantes em relação ao pacote de cinco classes
 
-- Não há classe CIS na E-MTAB-5151. A análise é um novo problema de quatro classes; não é uma avaliação de cinco classes.
+- Não há classe CIS na E-MTAB-5151. A análise é um novo problema de quatro classes.
 - Não há partição interna 80/20: as 133 amostras de origem alimentam a busca e o treino final; a validação independente é E-MTAB-5151. A CV de três folds é usada para estimar fitness.
 - A matriz foi reduzida a 16.638 genes por interseção de cobertura entre as plataformas, sem consulta aos rótulos externos.
 - As plataformas são diferentes (Illumina na E-MTAB-4890 e Affymetrix HG-U133 Plus 2.0 na E-MTAB-5151). YuGene alinha perfis de expressão relativos por amostra, mas não elimina necessariamente diferenças biológicas, de sondas ou de coorte. A validação deve ser descrita como validação externa entre plataformas, com essa limitação explícita.
