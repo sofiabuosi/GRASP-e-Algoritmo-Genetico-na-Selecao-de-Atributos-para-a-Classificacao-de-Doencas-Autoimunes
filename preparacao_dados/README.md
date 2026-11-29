@@ -173,5 +173,3 @@ Os scripts criam arquivos CSV/CSV.GZ e relatórios em `dados_modelagem/` e `resu
 - Carlson, pacote Bioconductor `hgu133plus2.db`, DOI: 10.18129/B9.bioc.hgu133plus2.db — anotação HG-U133 Plus 2.0.
 - Lê Cao et al. (2014), Genomics, DOI: 10.1016/j.ygeno.2014.03.001 — transformação YuGene.
 - NCBI Gene — arquivos `gene_info.gz` e `gene_history.gz` para interpretação de identificadores Entrez e histórico de genes.
-
-Consulte `../referencias_atualizadas.bib` para as entradas BibTeX adicionadas ao artigo.
