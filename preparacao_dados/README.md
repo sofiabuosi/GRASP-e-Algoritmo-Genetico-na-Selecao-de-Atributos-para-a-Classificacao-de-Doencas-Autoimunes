@@ -9,7 +9,7 @@ Este diretório contém **scripts reproduzíveis de aquisição, auditoria, anot
 - **A-AFFY-44** — Affymetrix GeneChip Human Genome U133 Plus 2.0: <https://www.ebi.ac.uk/biostudies/arrayexpress/arrays/A-AFFY-44>.
 - **Anotação** — pacote Bioconductor `hgu133plus2.db`, consultado por `AnnotationDbi`.
 
-Os arquivos de expressão, IDF, SDRF e ADF são disponibilizados pelo EMBL-EBI. O fluxo usa os arquivos processados listados no SDRF; não baixa nem inclui dados pessoais ou matrizes grandes no Git.
+Os arquivos de expressão, IDF, SDRF e ADF são disponibilizados pelo EMBL-EBI. O fluxo usa os arquivos processados listados no SDRF.
 
 ## 2. Estrutura esperada
 
@@ -160,11 +160,10 @@ Esses números são resultados observados na versão da anotação e nos arquivo
 2. **Escala de entrada de YuGene:** a documentação de YuGene descreve a entrada como expressão log-transformada. O IDF não explicita de forma inequívoca a transformação log2 dos arquivos processados de E-MTAB-5151. Portanto, a utilização da transformação nos valores distribuídos deve ser reportada como uma decisão sujeita a essa limitação, e a escala precisa ser confirmada antes de interpretar resultados preditivos como validação definitiva entre plataformas.
 3. **Anotação ambígua:** sondas com múltiplos Entrez IDs são preservadas na tabela de auditoria, mas excluídas da matriz principal para evitar atribuir a mesma medida a vários genes.
 4. **Validação independente:** o preparo da matriz de quatro classes não equivale à avaliação de um classificador. A seleção de atributos e o treinamento devem ocorrer somente na E-MTAB-4890; a E-MTAB-5151 deve permanecer reservada para a avaliação externa final.
-5. **Dados não versionados:** matrizes e arquivos de expressão são grandes e permanecem fora do Git. O repositório contém os scripts e instruções para obtê-los novamente das fontes oficiais.
 
 ## 7. Arquivos produzidos
 
-Os scripts criam arquivos CSV/CSV.GZ e relatórios em `dados_modelagem/` e `resultados/`. Esses arquivos são dados derivados e não devem ser adicionados ao histórico Git; use os `.gitignore` já existentes ou a sugestão fornecida em `gitignore_data_suggestion.txt`.
+Os scripts criam arquivos CSV/CSV.GZ e relatórios em `dados_modelagem/` e `resultados/`. 
 
 ## 8. Referências principais
 
