@@ -1,17 +1,15 @@
 # Notebooks E-MTAB-4890 — busca direta em todos os genes
 
-## O que mudou
+## Detalhes 
 
-Esta versão substitui o fluxo antigo `top50` por uma busca direta no universo integral de **17.953 genes Entrez** da matriz `E-MTAB-4890_matriz_genes_log2.csv`.
+Executa uma busca direta no universo integral de **17.953 genes Entrez** da matriz `E-MTAB-4890_matriz_genes_log2.csv`.
 
-- Não calcula ranking ANOVA e não separa 43 amostras para triagem.
 - Usa todas as 145 amostras do desenvolvimento na validação cruzada interna.
 - Preserva uma divisão estratificada 80/20 (145 desenvolvimento, 37 teste) para a avaliação principal.
 - Mantém 4 valores de `alpha` (0,70; 0,80; 0,90; 1,00), 5 sementes (42–46) e 394 avaliações inéditas por execução.
 - Ambos os algoritmos recebem os mesmos 17.953 genes como universo de busca.
 - Cada solução pode conter no máximo 50 genes. **Esse é um limite de cardinalidade da solução, não um filtro do universo**: qualquer gene dos 17.953 está elegível. A função de aptidão mantém a parcela de parcimônia `1 - n_genes/50`, para que a recompensa por reduzir genes não desapareça quando o universo cresce para 17.953.
-- A busca utiliza representação esparsa de subconjuntos para evitar máscaras/vetores densos em cada avaliação.
-- Inclui auditoria de rótulos do SDRF e validação externa repetida 5 folds × 3 repetições. O notebook 06 da coorte independente E-MTAB-5151 foi deixado de fora desta versão porque ainda não foi executado.
+- A busca utiliza representação esparsa de subconjuntos para evitar vetores densos em cada avaliação.
 
 ## Arquivos
 
@@ -44,8 +42,6 @@ base_genes/
 ```
 
 A matriz precisa conter 182 linhas, 17.953 colunas gênicas e as cinco colunas de metadados `sample_id`, `grupo_clinico`, `diagnostico_original`, `estagio_original`, `arquivo_expressao`. Os 17.953 genes representam todos os genes Entrez distintos obtidos pela agregação das 22.039 sondas experimentais elegíveis já mapeadas (mediana quando um gene tem múltiplas sondas). Portanto, o novo filtro top-50 foi removido, mas a matriz permanece no nível de gene, não no nível de sonda. Os genes devem ser identificadores Entrez, com valores log2 e sem valores ausentes/não finitos.
-
-**Atenção:** o ZIP antigo `base_genes(1).zip` fornecido anteriormente não contém a matriz final `dados_modelagem/E-MTAB-4890_matriz_genes_log2.csv`. Não substitua essa matriz pelos TXT de sinais de sonda. Mantenha no projeto a matriz gênica agregada/log2 já construída na etapa anterior. Se ela não estiver na sua pasta local, será necessário reconstruí-la com os arquivos de anotação e consolidação usados anteriormente antes de executar estes notebooks.
 
 ## Instalação no Ubuntu
 
@@ -99,10 +95,8 @@ O SDRF disponibilizado no projeto resulta em 40 Controle, 49 CIS, 49 RR-MS, 23 P
 
 Os resultados serão gravados em um novo diretório como `resultados_metaheuristicas/EMTAB4890_todos_genes_YYYYMMDD_HHMMSS/`. O lote inclui config, resultados por execução, histórico de avaliações, comparações, Jaccard, testes pareados, subconjuntos, métricas por classe, matrizes de confusão, resultados de validação externa repetida e auditorias.
 
-## Limitações a declarar
+## Limitações 
 
 - A busca cobre o universo integral de genes, mas cada execução avalia apenas 394 subconjuntos; não garante ótimo global.
 - O teto de 50 genes selecionados é uma restrição de cardinalidade explícita, não um filtro ANOVA.
 - A validação externa 5×3 reduz a dependência de uma partição, mas os folds repetidos compartilham amostras entre repetições.
-- A avaliação externa independente requer uma matriz externa corretamente mapeada e tratamento justificado de diferenças entre plataformas.
-- As classes clínicas do SDRF apresentam uma divergência histórica de contagem com a publicação original; documente essa limitação.
