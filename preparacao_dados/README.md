@@ -1,6 +1,6 @@
 # Obtenção e preparação da coorte E-MTAB-5151
 
-Este diretório contém **scripts reproduzíveis de aquisição, auditoria, anotação e preparação** da coorte transcriptômica E-MTAB-5151 e sua compatibilização com a matriz de genes da E-MTAB-4890. Os notebooks de modelagem não fazem parte desta entrega.
+Este diretório contém **scripts reproduzíveis de aquisição, auditoria, anotação e preparação** da coorte transcriptômica E-MTAB-5151 e sua compatibilização com a matriz de genes da E-MTAB-4890.
 
 ## 1. Fontes dos dados
 
