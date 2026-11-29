@@ -130,7 +130,7 @@ A transformação é aplicada separadamente a cada amostra, sem usar os rótulos
 Rscript preparacao_dados/scripts/09_validar_yugene_em_r.R
 ```
 
-O script contém uma implementação de referência em R baseada no algoritmo publicado e compara os resultados com as três primeiras amostras de cada coorte. A instalação do pacote histórico `YuGene` não é exigida (sua dependência `mixOmics` não esteve disponível no ambiente R 4.6.1 utilizado na preparação).
+O script contém uma implementação de referência em R baseada no algoritmo publicado e compara os resultados com as três primeiras amostras de cada coorte.
 
 ## 5. Resultados de referência observados nesta preparação
 
