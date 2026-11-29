@@ -13,6 +13,3 @@ além de criar a configuração utilizada pelos demais.
 O conjunto de dados Rheumatic and Autoimmune Disease Dataset
 deve estar disponível localmente como:
 Rheumatic and Autoimmune Disease Dataset.xlsx
-
-O arquivo de dados e os resultados gerados não são incluídos
-neste diretório versionado.
