@@ -1,6 +1,6 @@
 # Preparação da coorte transcriptômica E-MTAB-5151
 
-Esta atualização acrescenta ao projeto um fluxo reproduzível, sem notebooks, para obter e preparar a coorte independente **E-MTAB-5151**, anotada na plataforma Affymetrix HG-U133 Plus 2.0, e compatibilizá-la com a matriz gênica E-MTAB-4890.
+Esta atualização acrescenta ao projeto um fluxo reproduzível, sem notebooks, para obter e preparar a coorte independente **E-MTAB-5151**, disponibilizada na plataforma Affymetrix HG-U133 Plus 2.0, e compatibilizá-la com a matriz gênica E-MTAB-4890.
 
 ## O que foi feito
 
@@ -30,9 +30,5 @@ As instruções completas, dependências e comandos estão em [`preparacao_dados
 
 - O IDF da E-MTAB-5151 descreve Cubic Spline e subtração de background; uma publicação que reanalisa o conjunto descreve RMA. O pipeline preserva os arquivos processados distribuídos, sem reaplicar normalização.
 - A documentação de YuGene recomenda expressão em escala logarítmica, mas o IDF não esclarece inequivocamente a escala dos arquivos processados da E-MTAB-5151. Essa incerteza está registrada no artigo e deve ser considerada ao interpretar comparações entre plataformas.
-- A preparação das matrizes não é um resultado de classificação. A busca de atributos por GRASP/Algoritmo Genético e a avaliação classificatória externa das quatro classes ainda precisam ser executadas; este conjunto de arquivos não apresenta métricas preditivas para essa experiência.
-- Arquivos brutos, metadados baixados e matrizes grandes não são incluídos no Git. Eles são regenerados localmente pelos scripts e excluídos por `.gitignore`.
-
-## Artigo e referências
 
 A versão atualizada do artigo é `Artigo_atualizado_com_E-MTAB-5151.tex`, acompanhada de `referencias_atualizadas.bib`. O LaTeX mantém os resultados anteriores e acrescenta apenas a metodologia e os resultados de preparação já observados; não inventa desempenho para a nova experiência de quatro classes.
